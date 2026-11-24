@@ -61,7 +61,11 @@ async def test_handshake_then_frames_in_order() -> None:
     await until(lambda: len(clock.received) == 3)
     assert clock.received == ["Discover", "timeinfo", "ClearIndicator"]
     assert clock.seqs == [1, 2, 3]  # like a real Echo
+    conn = clock.current
+    assert conn is not None
     await link.async_stop()
+    assert conn.closed
+    assert ev.log == ["up", "down"]
     assert link.status.state is LinkState.STOPPED
 
 

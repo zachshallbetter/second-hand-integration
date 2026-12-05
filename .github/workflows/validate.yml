@@ -9,6 +9,8 @@ on:
 
 jobs:
   hacs:
+    # HACS validation checks the repository listing (topics, issues), which only upstream maintains.
+    if: github.repository == 'mpjanofsky/second-hand-integration'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
